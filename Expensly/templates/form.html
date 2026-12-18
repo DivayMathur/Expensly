@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+
+{# The same form handles both new entries and existing expense edits. #}
+{% block content %}
+<section class="form-page">
+    <a class="back-link" href="/">
+        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="m14 6-6 6 6 6" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        Back to expenses
+    </a>
+    <div class="form-card">
+        <div class="form-heading">
+            <div class="form-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </div>
+            <div>
+                <p class="eyebrow">{{ "EDIT ENTRY" if expense else "NEW ENTRY" }}</p>
+                <h1>{{ page_title }} expense</h1>
+            </div>
+        </div>
+        {# expense is present only in edit mode, so choose the matching route. #}
+        <form method="post" action="{{ url_for('update_expense', id=expense[0]) if expense else url_for('add_expense') }}">
+            <div class="field-group">
+                <label for="title">Expense name</label>
+                <input id="title" name="title" required maxlength="100" placeholder="e.g. Grocery shopping" value="{{ expense[1] if expense else '' }}" autofocus>
+            </div>
+            <div class="field-group">
+                <label for="amount">Amount</label>
+                <div class="amount-input">
+                    <span>$</span>
+                    <input id="amount" type="number" name="amount" required min="0.01" step="0.01" placeholder="0.00" value="{{ expense[2] if expense else '' }}">
+                </div>
+            </div>
+            <div class="form-actions">
+                <a class="button button-secondary" href="/">Cancel</a>
+                <button class="button button-primary" type="submit">
+                    <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5 9.2 16 19 7" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    Save expense
+                </button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,59 @@
+{# Reuse the common layout, header, and styles from base.html. #}
+{% extends "base.html" %}
+
+{% block content %}
+<section class="dashboard">
+    <div class="page-heading">
+        <div>
+            <p class="eyebrow">OVERVIEW</p>
+            <h1>My expenses</h1>
+        </div>
+        <div class="total-card">
+            <span>Total spent</span>
+            <strong>${{ "%.2f"|format(total) }}</strong>
+        </div>
+    </div>
+
+    {# Show the list only when at least one expense exists. #}
+    {% if expenses %}
+    <div class="expense-card">
+        <div class="list-heading">
+            <span>Recent expenses</span>
+            <span>{{ expenses|length }} {{ "item" if expenses|length == 1 else "items" }}</span>
+        </div>
+        <div class="expense-list">
+            {# Each row contains: id, title, amount from the database. #}
+            {% for expense in expenses %}
+            <article class="expense-row">
+                <div class="expense-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h7M8.5 12h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+                </div>
+                <div class="expense-name">
+                    <strong>{{ expense[1] }}</strong>
+                    <span>Expense #{{ expense[0] }}</span>
+                </div>
+                <strong class="expense-amount">${{ "%.2f"|format(expense[2]) }}</strong>
+                <div class="row-actions">
+                    <a class="icon-button" href="{{ url_for('edit_page', id=expense[0]) }}" title="Edit {{ expense[1] }}" aria-label="Edit {{ expense[1] }}">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="m14.5 5.5 4 4M6 18l2.4-5.8 7.1-7.1a1.4 1.4 0 0 1 2 0l1.4 1.4a1.4 1.4 0 0 1 0 2l-7.1 7.1L6 18Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"/></svg>
+                    </a>
+                    <a class="icon-button danger" href="{{ url_for('delete_expense', id=expense[0]) }}" onclick="return confirm('Delete this expense?')" title="Delete {{ expense[1] }}" aria-label="Delete {{ expense[1] }}">
+                        <svg viewBox="0 0 24 24" fill="none"><path d="M4 7h16M9 7V4h6v3M8 10v7M12 10v7M16 10v7M6.5 7l.8 13h9.4l.8-13" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                    </a>
+                </div>
+            </article>
+            {% endfor %}
+        </div>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <div class="empty-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none"><path d="M7 3.5h10a2 2 0 0 1 2 2v13a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-13a2 2 0 0 1 2-2Z" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 8h7M12 12v4M10 14h4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        </div>
+        <h2>No expenses yet</h2>
+        <p>Add your first expense and start tracking your spending.</p>
+        <a class="button button-primary" href="{{ url_for('add_page') }}">Add first expense</a>
+    </div>
+    {% endif %}
+</section>
+{% endblock %}
