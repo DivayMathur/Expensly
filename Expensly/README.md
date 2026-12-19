@@ -1,115 +1,143 @@
-# Expensly
+# Expensly 💰
 
-Expensly is a simple expense tracker web application. It lets you add, view, edit, and delete expenses and automatically calculates the total amount spent.
+Expensly is a simple expense tracker web application built using Python and Flask. It helps users manage their daily expenses by allowing them to add, view, edit, and delete expenses.
 
-## Features
+The application also automatically calculates the total amount spent.
+
+## 🚀 Features
 
 - View all expenses on the dashboard
-- See the total expense amount
-- Add a new expense
-- Edit an existing expense
-- Delete an expense
-- Store expense data in SQLite
-- Responsive interface for desktop and mobile
+- Calculate total expenses automatically
+- Add new expenses
+- Edit existing expenses
+- Delete expenses
+- Store expense records using SQLite
+- Responsive design for desktop and mobile
 
-## Technologies Used
+## 🛠️ Technologies Used
 
-- **Python** - Application language
-- **Flask** - Web server and routing framework
-- **SQLite** - Local database
-- **HTML / Jinja** - Page templates
-- **CSS** - Styling and responsive layout
+- **Python** - Backend programming language
+- **Flask** - Web framework
+- **SQLite** - Database
+- **HTML** - Web page structure
+- **CSS** - Styling and responsive design
+- **Jinja2** - HTML template rendering
 
-## Project Structure
+## 📁 Project Structure
 
 ```text
 Expensly/
-|-- app.py                # Routes and database operations
-|-- expenses.db           # SQLite database
-|-- requirements.txt      # Python dependencies
-|-- static/
-|   `-- style.css         # Website styling
-`-- templates/
-    |-- base.html         # Common page layout
-    |-- index.html        # Expense dashboard
-    `-- form.html         # Add/edit expense form
+│
+├── app.py
+├── requirements.txt
+│
+├── static/
+│   └── style.css
+│
+├── templates/
+│   ├── base.html
+│   ├── index.html
+│   └── form.html
+│
+└── README.md
 ```
 
-## Database Structure
+The `expenses.db` database file is created automatically when the application initializes the database.
 
-The application creates an SQLite table named `expenses` with these columns:
+## 🗄️ Database Structure
 
-| Column | Data Type | Purpose |
-| --- | --- | --- |
-| `id` | INTEGER | Unique expense ID |
-| `title` | TEXT | Expense name |
-| `amount` | REAL | Expense amount |
+The application uses SQLite to store expense information.
 
-The database file is created automatically as `expenses.db` in the project folder.
+**Table Name:** expenses
 
-## Run the Project Locally
+| Column | Data Type | Description |
+|--------|-----------|-------------|
+| id | INTEGER | Unique expense ID |
+| title | TEXT | Name of the expense |
+| amount | REAL | Expense amount |
 
-### 1. Open the project in a terminal
+## ⚙️ Installation and Setup
 
-```powershell
-cd C:\Users\ASUS\OneDrive\Desktop\Expensly
+### 1. Clone the Repository
+
+```bash
+git clone https://github.com/DivayMathur/Expensly.git
 ```
 
-### 2. Create a virtual environment
+### 2. Open the Project Directory
 
-```powershell
+```bash
+cd Expensly
+```
+
+### 3. Create a Virtual Environment
+
+```bash
 python -m venv .venv
 ```
 
-### 3. Activate the virtual environment
+### 4. Activate the Virtual Environment
+
+For Windows PowerShell:
 
 ```powershell
 .\.venv\Scripts\Activate.ps1
 ```
 
-### 4. Install dependencies
+### 5. Install Dependencies
 
-```powershell
+```bash
 pip install -r requirements.txt
 ```
 
-### 5. Start the application
+### 6. Run the Application
 
-```powershell
+```bash
 python app.py
 ```
 
-### 6. Open the website
+### 7. Open in Browser
 
 Visit:
 
-```text
 http://127.0.0.1:5000
-```
 
-## How It Works
+## 📌 How It Works
 
-| Page / Route | Method | Purpose |
-| --- | --- | --- |
-| `/` | GET | Shows all expenses and the total |
-| `/add` | GET | Opens the add-expense form |
+1. Open the expense dashboard.
+2. Click the **Add Expense** button.
+3. Enter the expense name.
+4. Enter the expense amount.
+5. Click **Save Expense**.
+6. View the expense on the dashboard.
+7. Edit or delete expenses whenever needed.
+
+The total expense amount updates automatically.
+
+## 🔗 Application Routes
+
+| Route | Method | Description |
+|-------|--------|-------------|
+| `/` | GET | Displays all expenses |
+| `/add` | GET | Opens the add expense form |
 | `/add-expense` | POST | Saves a new expense |
-| `/edit/<id>` | GET | Opens the edit form for an expense |
-| `/update/<id>` | POST | Updates an existing expense |
+| `/edit/<id>` | GET | Opens the edit expense form |
+| `/update/<id>` | POST | Updates an expense |
 | `/delete/<id>` | GET | Deletes an expense |
 
-## Example Usage
+## 📖 Example
 
-1. Open the dashboard.
-2. Click **Add expense**.
-3. Enter an expense name, such as `Grocery shopping`.
-4. Enter an amount, such as `25.50`.
-5. Click **Save expense**.
-6. Use the edit or delete icon to manage the saved expense.
+**Expense Name:** Grocery Shopping
 
-## Development Notes
+**Amount:** 250
 
-- Debug mode is enabled so code changes reload the server automatically.
+After saving, the expense appears on the dashboard and is included in the total expense calculation.
+
+## 📝 Development Notes
+
+- Built using Python and Flask.
+- SQLite is used for storing expense records.
 - SQL parameters are passed separately to help prevent SQL injection.
-- Expense records are shown newest first.
-- The delete action asks for confirmation in the browser.
+- Expense records are displayed with the newest entries first.
+- A browser confirmation is shown before deleting an expense.
+- Flask debug mode is enabled during local development.
